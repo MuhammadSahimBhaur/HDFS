@@ -21,3 +21,16 @@ We can also use  `-ls` to list all the files in HDFS. We can also skip the "$HAD
 ```sh
 $HADOOP_HOME/bin/hdfs dfs -ls /user/bigdata
 ```
+
+# Using python to interact with HDFS
+The following script shows python being used to achieve the same goal as `hdfs dfs -ls /user`:
+```py
+#!/usr/bin/env python3
+
+from snakebite.client import Client
+
+client = Client("localhost", 9000) # opens RPC connection to the NAMENODE
+for x in client.ls(['/user']): ## gets directories under the "/user"
+ print(x)
+```
+
