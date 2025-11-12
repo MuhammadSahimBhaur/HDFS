@@ -33,4 +33,13 @@ client = Client("localhost", 9000) # opens RPC connection to the NAMENODE
 for x in client.ls(['/user']): ## gets directories under the "/user"
  print(x)
 ```
+To execute the file we use the `chmode` funciton which stands for "change mode". 
+```bash
+u = user (the file’s owner). (Others: g=group, o=others, a=all)
+```
+We add (`+`) the execute permission (`x`) to the user to be able to execute it.
+```bash
++x = add execute permission. (x=execute, r=read, w=write; + add, - remove, = set exactly)
+```
+
 
